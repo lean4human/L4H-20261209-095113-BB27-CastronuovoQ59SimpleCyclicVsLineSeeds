@@ -24,6 +24,30 @@
           "value": "本题考察周期边界能否让一个简单初始构型生成全部布尔函数，而同一规则在直线上的所有简单种子均无法做到。"
         }
       },
+      "review": {
+        "boundary_cases": "Time zero contributes. The smallest permitted ring for a rule has N = n. Even arity uses one more offset on the right side, and the initial background may be either Boolean constant.",
+        "correspondence": {
+          "conclusion": "Some common choice of rule and input count admits a complete simple cyclic seed on a finite ring and excludes every complete simple seed on the infinite line.",
+          "correspondence": "Fin indexes the ordered coordinates, ℤ and ZMod N represent the two site domains, unique occurrence defines simplicity, and equality of Realized with Set.univ expresses completeness of one orbit.",
+          "definitions": "The ordered neighborhood and pointwise lift follow §2.2. Definitions 2.4 and 2.10–2.13 give the site sets, the initial alphabet, constant line background, simplicity and orbit completeness.",
+          "hypotheses": "A single positive-arity Boolean rule and a single positive input count govern both branches. A cyclic seed uses N ≥ n, a line seed has finite exceptions to either constant background, and both obey the same simplicity condition.",
+          "reviewer": "site-review-OfCYUI3DRjmNh04ZvJBX5tukYwN6jzdXyz20gYDXIO8",
+          "scope": "The target covers the full existential separation in Question 5.9. Question 5.6 concerns existence of a complete unrestricted line seed with the same line exclusion and has its own registered target.",
+          "source_statement": "Castronuovo, Dennunzio and Margara, arXiv:2610.34096v1, §5, Question 5.9, printed and PDF p. 24, asks whether a complete simple cyclic seed can coexist with the absence of a complete simple line seed."
+        },
+        "dependencies": "The frozen target imports Mathlib for integers, finite sets of exception sites and ZMod. The independent proof submission imports one pinned TrureTuring module and uses its exact question_5_9 theorem after matching the recursive orbits.",
+        "domains": "The binders range over positive natural n and k, all Boolean rules of arity n, eligible rings with N ≥ n, and all valid line seeds with either constant background.",
+        "evidence": {
+          "audit_sha256": "6e6e6d1be2743647b2b60a7d881d8748bf8ae80ef988a22e48327cb852aba73f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7f65ee64024392bd9cc8601cc82122cc1ae2fdf4aa79e7f7b5d97a1a6adbbd0d"
+        },
+        "nonvacuity": "At n = 4, k = 2 and N = 5 the pinned theorem supplies a valid simple seed that realizes sixteen masks. The same rule excludes XOR throughout every simple line orbit.",
+        "preparer": "site-publication-328230001b8fd42f5af836108b0b6ea80511a575",
+        "reviewer": "site-review-OfCYUI3DRjmNh04ZvJBX5tukYwN6jzdXyz20gYDXIO8",
+        "source_sha256": "263972c4bb63c682cd383f9a60468c9f85d3383b1f05746646a68b9805275612",
+        "target_digest": "40b0fd7bf52a4f07d701f6d0628dd915bfeb90274e56cfa883346207afb70e0e"
+      },
       "source": {
         "authors": [
           "Niccolò Castronuovo",
@@ -36,7 +60,7 @@
         "revision": "328230001b8fd42f5af836108b0b6ea80511a575",
         "sha256": "263972c4bb63c682cd383f9a60468c9f85d3383b1f05746646a68b9805275612"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "40b0fd7bf52a4f07d701f6d0628dd915bfeb90274e56cfa883346207afb70e0e"
     }
   }
