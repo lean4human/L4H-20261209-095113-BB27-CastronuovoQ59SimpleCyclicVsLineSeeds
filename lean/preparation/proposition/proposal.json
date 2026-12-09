@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Do there exist positive integers $n$ and $k$ and a Boolean local rule $\\varphi\\colon\\{0,1\\}^{n}\\to\\{0,1\\}$",
+      "id": "rule-and-input-domain",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ (n : ℕ) (φ : CastronuovoQuestion59.LocalRule n) (k : ℕ),\n    0 < n ∧ 0 < k ∧ CastronuovoQuestion59.StronglyCyclicUniversal φ k ∧\n      ¬ CastronuovoQuestion59.StronglyUniversal φ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each synchronous step at site $i$ reads the ordered offsets from $-\\lfloor(n-1)/2\\rfloor$ through $\\lfloor n/2\\rfloor$ and applies $\\varphi$ pointwise in the Boolean input assignment.",
+      "id": "neighborhood-and-lift",
+      "lean_fragment": "def CastronuovoQuestion59.offset {n : ℕ} (j : Fin n) : ℤ :=\n  (j.val : ℤ) - ((n - 1) / 2 : ℕ)\n\ndef CastronuovoQuestion59.lineMove (i δ : ℤ) : ℤ := i + δ\n\ndef CastronuovoQuestion59.ringMove {N : ℕ} (i : ZMod N) (δ : ℤ) : ZMod N :=\n  i + (δ : ZMod N)\n\n/-- Apply the local rule at each site and each Boolean input assignment. -/\ndef CastronuovoQuestion59.liftStep {S : Type} {n k : ℕ} (φ : LocalRule n)\n    (move : S → ℤ → S) (P : S → Letter k) (i : S) (u : Inputs k) : Bool :=\n  φ (fun j => P (move i (offset j)) u)\n\nabbrev CastronuovoQuestion59.lineStep {n k : ℕ} (φ : LocalRule n) :=\n  liftStep (k := k) φ lineMove\n\nabbrev CastronuovoQuestion59.ringStep {N n k : ℕ} (φ : LocalRule n) :=\n  liftStep (k := k) φ (ringMove (N := N))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathcal{B}_k$ be the set of all functions $\\{0,1\\}^{k}\\to\\{0,1\\}$. Each initial seed symbol is either a constant function $0$ or $1$, or a coordinate projection.",
+      "id": "initial-alphabet",
+      "lean_fragment": "def CastronuovoQuestion59.InSeedAlphabet {k : ℕ} (f : Letter k) : Prop :=\n  f = constantLetter false ∨ f = constantLetter true ∨ ∃ j : Fin k, f = projection j\n\ndef CastronuovoQuestion59.SeedAlphabet {S : Type} {k : ℕ} (P : S → Letter k) : Prop :=\n  ∀ i, InSeedAlphabet (P i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "On $\\mathbb{Z}$ the initial seed equals one of the two constant functions outside a finite set.",
+      "id": "finite-line-background",
+      "lean_fragment": "def CastronuovoQuestion59.FiniteBackground {k : ℕ} (γ : Bool) (P : ℤ → Letter k) : Prop :=\n  {i | P i ≠ constantLetter γ}.Finite\n\ndef CastronuovoQuestion59.LineSeed {k : ℕ} (P : ℤ → Letter k) : Prop :=\n  SeedAlphabet P ∧ ∃ γ : Bool, FiniteBackground γ P",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "admits a complete simple seed on a finite ring of some length $N\\ge n$",
+      "id": "ring-witness",
+      "lean_fragment": "def CastronuovoQuestion59.StronglyCyclicUniversal {n : ℕ}\n    (φ : LocalRule n) (k : ℕ) : Prop :=\n  ∃ (N : ℕ) (P : ZMod N → Letter k), CyclicSeed n P ∧ Simple P ∧ Complete (ringStep φ) P",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is simple if every coordinate projection occurs at exactly one site.",
+      "id": "simple-seed",
+      "lean_fragment": "def CastronuovoQuestion59.Simple {S : Type} {k : ℕ} (P : S → Letter k) : Prop :=\n  ∀ j : Fin k, ∃! i : S, P i = projection j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A seed is complete if every function in $\\mathcal{B}_k$ occurs as the state of some site at some integer time $t\\ge 0$.",
+      "id": "orbit-completeness",
+      "lean_fragment": "/-- Realization includes time zero and compares entire Boolean functions. -/\ndef CastronuovoQuestion59.Realized {S : Type} {k : ℕ}\n    (F : (S → Letter k) → (S → Letter k)) (P : S → Letter k) : Set (Letter k) :=\n  {f | ∃ i : S, ∃ t : ℕ, orbit F t P i = f}\n\ndef CastronuovoQuestion59.Complete {S : Type} {k : ℕ}\n    (F : (S → Letter k) → (S → Letter k)) (P : S → Letter k) : Prop :=\n  Realized F P = Set.univ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "while every simple seed on the infinite line is incomplete for that same rule and input count?",
+      "id": "direction-and-common-parameters",
+      "lean_fragment": "def CastronuovoQuestion59.StronglyUniversal {n : ℕ} (φ : LocalRule n) (k : ℕ) : Prop :=\n  ∃ P : ℤ → Letter k, LineSeed P ∧ Simple P ∧ Complete (lineStep φ) P\n\ndef CastronuovoQuestion59.StronglyCyclicUniversal {n : ℕ}\n    (φ : LocalRule n) (k : ℕ) : Prop :=\n  ∃ (N : ℕ) (P : ZMod N → Letter k), CyclicSeed n P ∧ Simple P ∧ Complete (ringStep φ) P\n\n/-- Castronuovo–Dennunzio–Margara, arXiv:2610.34096v1, §5, p. 24, Question 5.9. -/\ndef wishpool_target_prop : Prop :=\n  ∃ (n : ℕ) (φ : CastronuovoQuestion59.LocalRule n) (k : ℕ),\n    0 < n ∧ 0 < k ∧ CastronuovoQuestion59.StronglyCyclicUniversal φ k ∧\n      ¬ CastronuovoQuestion59.StronglyUniversal φ k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-328230001b8fd42f5af836108b0b6ea80511a575",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition expresses the separation using the ordered pointwise Boolean lift, the full seed domains and one common rule and input count. The proof submission uses the pinned ring witness and universal line obstruction.",
+      "credit": "Niccolò Castronuovo, Alberto Dennunzio and Luciano Margara posed Question 5.9 in arXiv:2610.34096v1. The affirmative answer is proved by the pinned TrureTuring declaration CastronuovoSeeds.question_5_9.",
+      "motivation": "Proposition 2.14 transfers a complete simple line seed to a complete simple ring seed. Question 5.9 asks whether a periodic boundary can allow completeness when every simple line seed fails for the same rule and input count.",
+      "statement": "Do there exist positive integers $n$ and $k$ and a Boolean local rule $\\varphi\\colon\\{0,1\\}^{n}\\to\\{0,1\\}$ such that its lift to $k$-variable Boolean functions admits a complete simple seed on a finite ring of some length $N\\ge n$, while every simple seed on the infinite line is incomplete for that same rule and input count?",
+      "title": "Castronuovo–Dennunzio–Margara Question 5.9 on simple seeds on rings and on the infinite line"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 命题保留有序邻域的逐点布尔提升、两种几何下的完整种子范围以及共用的规则与输入变量数。解答引用固定上游的环上见证和对所有简单直线种子成立的障碍。",
+      "credit": "Niccolò Castronuovo、Alberto Dennunzio 和 Luciano Margara 在 arXiv:2610.34096v1 提出问题 5.9。固定的 TrureTuring 声明 CastronuovoSeeds.question_5_9 给出肯定解答。",
+      "motivation": "命题 2.14 可把完备的简单直线种子转为完备的简单环种子。问题 5.9 询问同一规则和输入变量数下，周期边界能否允许完备性，而所有简单直线种子均不完备。",
+      "statement": "是否存在正整数 $n,k$ 及一个布尔局部规则 $\\varphi\\colon\\{0,1\\}^{n}\\to\\{0,1\\}$，使其提升到 $k$ 元布尔函数后，在某个长度为 $N\\ge n$ 的有限环上有完备的简单种子，而对于同一规则和同一输入变量数，无限直线上的每个简单种子都不完备？",
+      "title": "有限环与无限直线上的简单种子（Castronuovo–Dennunzio–Margara 问题 5.9）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-095113-BB27-CastronuovoQ59SimpleCyclicVsLineSeeds",
+  "review_scope": {
+    "boundary_cases": "Time zero contributes. The smallest permitted ring for a rule has N = n. Even arity uses one more offset on the right side, and the initial background may be either Boolean constant.",
+    "correspondence": {
+      "conclusion": "Some common choice of rule and input count admits a complete simple cyclic seed on a finite ring and excludes every complete simple seed on the infinite line.",
+      "correspondence": "Fin indexes the ordered coordinates, ℤ and ZMod N represent the two site domains, unique occurrence defines simplicity, and equality of Realized with Set.univ expresses completeness of one orbit.",
+      "definitions": "The ordered neighborhood and pointwise lift follow §2.2. Definitions 2.4 and 2.10–2.13 give the site sets, the initial alphabet, constant line background, simplicity and orbit completeness.",
+      "hypotheses": "A single positive-arity Boolean rule and a single positive input count govern both branches. A cyclic seed uses N ≥ n, a line seed has finite exceptions to either constant background, and both obey the same simplicity condition.",
+      "reviewer": "site-review-OfCYUI3DRjmNh04ZvJBX5tukYwN6jzdXyz20gYDXIO8",
+      "scope": "The target covers the full existential separation in Question 5.9. Question 5.6 concerns existence of a complete unrestricted line seed with the same line exclusion and has its own registered target.",
+      "source_statement": "Castronuovo, Dennunzio and Margara, arXiv:2610.34096v1, §5, Question 5.9, printed and PDF p. 24, asks whether a complete simple cyclic seed can coexist with the absence of a complete simple line seed."
+    },
+    "dependencies": "The frozen target imports Mathlib for integers, finite sets of exception sites and ZMod. The independent proof submission imports one pinned TrureTuring module and uses its exact question_5_9 theorem after matching the recursive orbits.",
+    "domains": "The binders range over positive natural n and k, all Boolean rules of arity n, eligible rings with N ≥ n, and all valid line seeds with either constant background.",
+    "nonvacuity": "At n = 4, k = 2 and N = 5 the pinned theorem supplies a valid simple seed that realizes sixteen masks. The same rule excludes XOR throughout every simple line orbit.",
+    "preparer": "site-publication-328230001b8fd42f5af836108b0b6ea80511a575",
+    "reviewer": "site-review-OfCYUI3DRjmNh04ZvJBX5tukYwN6jzdXyz20gYDXIO8",
+    "source_sha256": "263972c4bb63c682cd383f9a60468c9f85d3383b1f05746646a68b9805275612",
+    "target_digest": "40b0fd7bf52a4f07d701f6d0628dd915bfeb90274e56cfa883346207afb70e0e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Niccolò Castronuovo",
+      "Alberto Dennunzio",
+      "Luciano Margara"
+    ],
+    "locator": "§5, printed and PDF p. 24, Question 5.9, “Simple seeds: rings versus the infinite line”. 第 5 节第 24 页（印刷页码与 PDF 页码一致），问题 5.9「简单种子：有限环与无限直线」。",
+    "path": "README.md",
+    "prior_credit": "Castronuovo, Dennunzio and Margara ask the question after establishing the forward implication for simple seeds in Proposition 2.14. The pinned TrureTuring theorem CastronuovoSeeds.question_5_9 gives an affirmative answer with a four-input rule and a five-site ring at k = 2. Its line obstruction excludes XOR at every site and time.",
+    "revision": "328230001b8fd42f5af836108b0b6ea80511a575",
+    "sha256": "263972c4bb63c682cd383f9a60468c9f85d3383b1f05746646a68b9805275612"
+  },
+  "source_digest": "263972c4bb63c682cd383f9a60468c9f85d3383b1f05746646a68b9805275612",
+  "sources": {
+    "README.md": {
+      "sha256": "263972c4bb63c682cd383f9a60468c9f85d3383b1f05746646a68b9805275612"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Int.Interval\nimport Mathlib.Data.ZMod.Basic\n\n/-!\nDefinitions adapted from TrureTuring (Apache-2.0), revision\n837f9c718ae0607cf45876459311ba4677717d22, CastronuovoSeeds.lean.\nThey follow arXiv:2610.34096v1, §§2.2–2.5.\n-/\n\nabbrev CastronuovoQuestion59.Inputs (k : ℕ) := Fin k → Bool\nabbrev CastronuovoQuestion59.Letter (k : ℕ) := Inputs k → Bool\nabbrev CastronuovoQuestion59.LocalRule (n : ℕ) := (Fin n → Bool) → Bool\n\ndef CastronuovoQuestion59.constantLetter {k : ℕ} (b : Bool) : Letter k := fun _ => b\n\ndef CastronuovoQuestion59.projection {k : ℕ} (j : Fin k) : Letter k := fun u => u j\n\n/-- The first offset is `-((n - 1) / 2)` and the last is `n / 2` for positive arity. -/\ndef CastronuovoQuestion59.offset {n : ℕ} (j : Fin n) : ℤ :=\n  (j.val : ℤ) - ((n - 1) / 2 : ℕ)\n\ndef CastronuovoQuestion59.lineMove (i δ : ℤ) : ℤ := i + δ\n\ndef CastronuovoQuestion59.ringMove {N : ℕ} (i : ZMod N) (δ : ℤ) : ZMod N :=\n  i + (δ : ZMod N)\n\n/-- Apply the local rule at each site and each Boolean input assignment. -/\ndef CastronuovoQuestion59.liftStep {S : Type} {n k : ℕ} (φ : LocalRule n)\n    (move : S → ℤ → S) (P : S → Letter k) (i : S) (u : Inputs k) : Bool :=\n  φ (fun j => P (move i (offset j)) u)\n\nabbrev CastronuovoQuestion59.lineStep {n k : ℕ} (φ : LocalRule n) :=\n  liftStep (k := k) φ lineMove\n\nabbrev CastronuovoQuestion59.ringStep {N n k : ℕ} (φ : LocalRule n) :=\n  liftStep (k := k) φ (ringMove (N := N))\n\ndef CastronuovoQuestion59.orbit {C : Type} (F : C → C) : ℕ → C → C\n  | 0, P => P\n  | t + 1, P => F (orbit F t P)\n\ndef CastronuovoQuestion59.InSeedAlphabet {k : ℕ} (f : Letter k) : Prop :=\n  f = constantLetter false ∨ f = constantLetter true ∨ ∃ j : Fin k, f = projection j\n\ndef CastronuovoQuestion59.SeedAlphabet {S : Type} {k : ℕ} (P : S → Letter k) : Prop :=\n  ∀ i, InSeedAlphabet (P i)\n\ndef CastronuovoQuestion59.FiniteBackground {k : ℕ} (γ : Bool) (P : ℤ → Letter k) : Prop :=\n  {i | P i ≠ constantLetter γ}.Finite\n\ndef CastronuovoQuestion59.LineSeed {k : ℕ} (P : ℤ → Letter k) : Prop :=\n  SeedAlphabet P ∧ ∃ γ : Bool, FiniteBackground γ P\n\ndef CastronuovoQuestion59.CyclicSeed {N k : ℕ} (n : ℕ) (P : ZMod N → Letter k) : Prop :=\n  n ≤ N ∧ SeedAlphabet P\n\ndef CastronuovoQuestion59.Simple {S : Type} {k : ℕ} (P : S → Letter k) : Prop :=\n  ∀ j : Fin k, ∃! i : S, P i = projection j\n\n/-- Realization includes time zero and compares entire Boolean functions. -/\ndef CastronuovoQuestion59.Realized {S : Type} {k : ℕ}\n    (F : (S → Letter k) → (S → Letter k)) (P : S → Letter k) : Set (Letter k) :=\n  {f | ∃ i : S, ∃ t : ℕ, orbit F t P i = f}\n\ndef CastronuovoQuestion59.Complete {S : Type} {k : ℕ}\n    (F : (S → Letter k) → (S → Letter k)) (P : S → Letter k) : Prop :=\n  Realized F P = Set.univ\n\ndef CastronuovoQuestion59.StronglyUniversal {n : ℕ} (φ : LocalRule n) (k : ℕ) : Prop :=\n  ∃ P : ℤ → Letter k, LineSeed P ∧ Simple P ∧ Complete (lineStep φ) P\n\ndef CastronuovoQuestion59.StronglyCyclicUniversal {n : ℕ}\n    (φ : LocalRule n) (k : ℕ) : Prop :=\n  ∃ (N : ℕ) (P : ZMod N → Letter k), CyclicSeed n P ∧ Simple P ∧ Complete (ringStep φ) P\n\n/-- Castronuovo–Dennunzio–Margara, arXiv:2610.34096v1, §5, p. 24, Question 5.9. -/\ndef wishpool_target_prop : Prop :=\n  ∃ (n : ℕ) (φ : CastronuovoQuestion59.LocalRule n) (k : ℕ),\n    0 < n ∧ 0 < k ∧ CastronuovoQuestion59.StronglyCyclicUniversal φ k ∧\n      ¬ CastronuovoQuestion59.StronglyUniversal φ k\n",
+    "state": "preparing",
+    "target_digest": "40b0fd7bf52a4f07d701f6d0628dd915bfeb90274e56cfa883346207afb70e0e"
+  },
+  "target_id": "proposition"
+}

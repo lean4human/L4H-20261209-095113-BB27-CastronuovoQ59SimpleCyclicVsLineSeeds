@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Arity one and input count one are both in scope. The restriction on arity admits even windows, including the four-input witness used upstream.",
+      "clause": "rule-and-input-domain",
+      "conclusion": "The target asks whether some choice of the three parameters separates strong cyclic k-universality from strong line k-universality.",
+      "definitions": "LocalRule n maps ordered n-tuples of Bool to Bool. Inputs k is the k-tuple type Fin k → Bool, and Letter k is the full type of Boolean functions on those tuples.",
+      "dependencies": "The parameter types use Fin and Bool, and the two conjuncts call the frozen strong universality predicates with the same rules and types.",
+      "hypotheses": "The inequalities 0 < n and 0 < k give positive rule arity and positive input count. The paper uses a nonempty neighborhood and Definition 2.10 explicitly fixes k ≥ 1.",
+      "nonvacuity": "Finite Boolean tuple spaces and their rule types are inhabited for every allowed arity. The pinned witness chooses n = 4 and k = 2.",
+      "quantifiers": "There exist a natural arity n, one Boolean rule of that arity and a natural input count k. The same choices are in scope throughout both conjuncts.",
+      "scope_and_credit": "The local rule is from §2.2 on p. 8, the seed input count from Definition 2.10 on p. 10, and the common existential choice from Question 5.9 on p. 24.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Arity one reads offset zero. For arity four the ordered offsets are −1, 0, 1, 2. The same offsets wrap around the endpoints of the ring.",
+      "clause": "neighborhood-and-lift",
+      "conclusion": "At assignment u, the next function at i is obtained by applying φ to the old neighboring functions evaluated at u. One global application gives the synchronous step.",
+      "definitions": "Index j is sent to i plus j.val minus floor((n−1)/2). For positive n the last index is floor(n/2). On the ring the addition is in ZMod N.",
+      "dependencies": "The line update uses integer addition and the ring update uses the integer cast to Mathlib ZMod. The pointwise rule is shared by both updates.",
+      "hypotheses": "Both dynamics use the same fixed φ. On the ring the seed condition N ≥ n ensures the n consecutive offsets address distinct cells.",
+      "nonvacuity": "With n = 4 and N = 5, the neighborhood has four distinct sites even at the ring seam. Either geometry accepts arbitrary old configurations of Boolean letters.",
+      "quantifiers": "For every site i and assignment u, the local rule receives the ordered tuple of n bits indexed by j : Fin n. Every updated site reads the previous configuration.",
+      "scope_and_credit": "The ordered neighborhood and Example 2.1 appear on p. 8 with Definition 2.2. Definition 2.4 and Remark 2.5 specify the ring geometry on p. 9.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k = 1 the two constants and the single projection are distinct. At every positive k different projections are distinguished by an assignment with different bits at their two indices.",
+      "clause": "initial-alphabet",
+      "conclusion": "An allowed seed can place either constant or a coordinate projection at any site, subject to the separate background and simplicity requirements.",
+      "definitions": "The constant letters return false and true on every assignment. Projection j sends an assignment u to u j, with Fin indices starting at zero.",
+      "dependencies": "The alphabet restriction uses equality in the function type Letter k and the explicit constantLetter and projection definitions.",
+      "hypotheses": "Both line and cyclic seed predicates require SeedAlphabet on the initial configuration. The update is defined on the entire function alphabet.",
+      "nonvacuity": "The ring word (X,Y,0,0,1) uses both projection alternatives and both constant values, so every letter in that word satisfies the alphabet condition.",
+      "quantifiers": "SeedAlphabet requires the disjunction at every initial site. The index in its projection alternative ranges over the k coordinates.",
+      "scope_and_credit": "The full function alphabet is specified at the start of §2. The constants and projections are on p. 8, and Definition 2.10 gives the seed alphabet on p. 10.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exception set may be empty in LineSeed itself. At positive k simplicity forces each projection to appear, so a simple seed has a nonempty exception set.",
+      "clause": "finite-line-background",
+      "conclusion": "The admissible line seeds are exactly the finite perturbations of either constant letter described in Definition 2.10, with the permitted alphabet at every site.",
+      "definitions": "FiniteBackground takes the set of integer sites where the initial letter differs from the constant function returning γ and requires this set to be finite.",
+      "dependencies": "Set.Finite from Mathlib expresses finiteness of the integer exception set. The recursive orbit then runs on the full space of configurations.",
+      "hypotheses": "LineSeed combines the initial alphabet constraint with finiteness outside either constant background. Quiescence is a separate notion in Definition 2.3.",
+      "nonvacuity": "Placing X and Y at two distinct integer sites and using a fixed constant elsewhere gives a simple line seed for k = 2 with either allowed background.",
+      "quantifiers": "Every admissible line configuration has some single background bit γ. The bit applies to every site outside the finite set of exceptions and may depend on the seed.",
+      "scope_and_credit": "Definition 2.4(b) on p. 9 and Definitions 2.10–2.11 on p. 10 give both line backgrounds. Definition 2.11 describes zero as the default in examples.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality N = n is allowed and reads each residue once in a window. Simplicity entails enough distinct sites to hold the k projections.",
+      "clause": "ring-witness",
+      "conclusion": "The positive branch requires the existence of one complete simple cyclic seed for the chosen local rule and input count.",
+      "definitions": "ZMod N implements the residue classes of the ring. CyclicSeed n P asserts n ≤ N and tests the seed alphabet at every residue class.",
+      "dependencies": "The existential uses the frozen CyclicSeed, Simple, Complete and ringStep definitions. The proof imports the corresponding pinned TrureTuring theorem.",
+      "hypotheses": "The outer positive arity and the condition n ≤ N rule out N = 0 and the repeated-neighbor case N < n.",
+      "nonvacuity": "The pinned witness takes n = 4, N = 5 and k = 2. The ring word has five valid sites, and each of the two projections occupies one of them.",
+      "quantifiers": "For fixed φ and k, the cyclic conjunct chooses one length N and one configuration of N sites. The same seed satisfies the alphabet, simplicity and completeness tests.",
+      "scope_and_credit": "Definitions 2.10 and 2.13 specify the cyclic seed and strong cyclic universality. Question 5.9 puts their existence on the positive side.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is no uniqueness requirement on constant symbols. A one-variable simple seed contains exactly one occurrence of its one projection.",
+      "clause": "simple-seed",
+      "conclusion": "Every coordinate projection occurs once, and the seed alphabet allows all remaining sites to be filled with either constant letter.",
+      "definitions": "The Lean unique existence quantifier asserts both occurrence and uniqueness of the projection as a whole function.",
+      "dependencies": "Simple uses equality of Boolean letters on a generic site type, so the same condition applies to ℤ and ZMod N.",
+      "hypotheses": "The two strong universality predicates require Simple in conjunction with their respective seed predicates. No order or spacing of projection sites is imposed.",
+      "nonvacuity": "The five-site witness has X only at residue zero and Y only at residue one. The two zero letters illustrate that constants can repeat.",
+      "quantifiers": "For each j : Fin k, exactly one site i in the entire line or ring has initial letter projection j.",
+      "scope_and_credit": "Definition 2.10 on p. 10 defines simplicity. Definition 2.11 introduces block and spread seeds as particular families within the full domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The orbit recursion starts at the seed at time zero. On the line all integer sites are admitted, while on a ring the sites are residue classes.",
+      "clause": "orbit-completeness",
+      "conclusion": "A function is realized when all its Boolean output values agree at one common site and time. Completeness requires such a witness for every function.",
+      "definitions": "Realized collects exactly the letters equal to an orbit value at a site and time. Complete is equality of this set with the universal set of letters.",
+      "dependencies": "The realized set uses frozen orbit recursion. Solution.lean identifies the frozen and pinned recursions by induction on the natural time.",
+      "hypotheses": "At each step a state is a full function of type (Fin k → Bool) → Bool, as expressed by Letter k. Witnessing equality is in that function type.",
+      "nonvacuity": "For the five-site witness, every one of the sixteen masks occurs by time five. In particular the projection letters are already present in row zero.",
+      "quantifiers": "After one seed and update are fixed, every k-variable Boolean function may choose its own witnessing site and natural time on that orbit.",
+      "scope_and_credit": "Definition 2.13 spans pp. 10–11. Its Equation (3) expresses the same joint realization across all assignments using the product conjugacy.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is no finite bound on line positions, evolution times or initial seed length. Proposition 2.14 gives the forward simple implication and the equivalence for unrestricted seeds.",
+      "clause": "direction-and-common-parameters",
+      "conclusion": "The target is the existence of a failure of the strong cyclic-to-line implication. The pinned theorem proves this existential claim in the affirmative direction.",
+      "definitions": "StronglyUniversal is existence of an initial configuration on ℤ satisfying LineSeed, Simple and Complete for the fixed line update.",
+      "dependencies": "The separately frozen line and ring predicates define the source target. The corresponding positive and negative results are combined in the pinned question_5_9 declaration.",
+      "hypotheses": "The excluded candidates are all simple line seeds with either constant background, arbitrary projection placement and arbitrary finite perturbation within the initial alphabet.",
+      "nonvacuity": "The upstream four-input rule has the five-site cyclic witness at k = 2. Its line invariant excludes XOR for every simple line seed and every site and time.",
+      "quantifiers": "The ring witness and line exclusion use the same outer n, φ and k. The negation ranges over the existence of any admissible complete simple line seed.",
+      "scope_and_credit": "The three paper authors pose Question 5.9 in §5 on p. 24. TrureTuring supplies the affirmative resolution, and the paper establishes the distinct Proposition 2.14.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7f65ee64024392bd9cc8601cc82122cc1ae2fdf4aa79e7f7b5d97a1a6adbbd0d",
+  "repository": "lean4human/L4H-20261209-095113-BB27-CastronuovoQ59SimpleCyclicVsLineSeeds",
+  "reviewer_operation": "site-review-OfCYUI3DRjmNh04ZvJBX5tukYwN6jzdXyz20gYDXIO8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Question 5.9 states one existential separation at a common Boolean local rule and positive input count. The frozen statement and Lean preserve the ordered pointwise lift, the complete initial alphabet, the two line backgrounds, exactly one occurrence of each projection, the ring length bound and the full orbit starting at time zero. The line exclusion is the negation of a complete simple line witness at the same parameters. Proposition 2.14 gives the line-to-ring implication for simple seeds and the unrestricted equivalence. The authors leave the converse question open in v1, and the pinned TrureTuring declaration supplies the affirmative answer.",
+  "source_digest": "263972c4bb63c682cd383f9a60468c9f85d3383b1f05746646a68b9805275612",
+  "target_id": "proposition"
+}
