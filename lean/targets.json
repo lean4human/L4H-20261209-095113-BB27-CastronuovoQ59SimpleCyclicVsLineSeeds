@@ -9,5 +9,35 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-095113-BB27-CastronuovoQ59SimpleCyclicVsLineSeeds",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Do there exist positive integers $n$ and $k$ and a Boolean local rule $\\varphi\\colon\\{0,1\\}^{n}\\to\\{0,1\\}$ such that its lift to $k$-variable Boolean functions admits a complete simple seed on a finite ring of some length $N\\ge n$, while every simple seed on the infinite line is incomplete for that same rule and input count?",
+          "title": "Castronuovo–Dennunzio–Margara Question 5.9 on simple seeds on rings and on the infinite line",
+          "value": "The question tests whether a periodic boundary can permit a single simple initial configuration to generate all Boolean functions when every simple line seed fails for the same rule."
+        },
+        "zh": {
+          "statement": "是否存在正整数 $n,k$ 及一个布尔局部规则 $\\varphi\\colon\\{0,1\\}^{n}\\to\\{0,1\\}$，使其提升到 $k$ 元布尔函数后，在某个长度为 $N\\ge n$ 的有限环上有完备的简单种子，而对于同一规则和同一输入变量数，无限直线上的每个简单种子都不完备？",
+          "title": "有限环与无限直线上的简单种子（Castronuovo–Dennunzio–Margara 问题 5.9）",
+          "value": "本题考察周期边界能否让一个简单初始构型生成全部布尔函数，而同一规则在直线上的所有简单种子均无法做到。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Niccolò Castronuovo",
+          "Alberto Dennunzio",
+          "Luciano Margara"
+        ],
+        "locator": "§5, printed and PDF p. 24, Question 5.9, “Simple seeds: rings versus the infinite line”. 第 5 节第 24 页（印刷页码与 PDF 页码一致），问题 5.9「简单种子：有限环与无限直线」。",
+        "path": "README.md",
+        "prior_credit": "Castronuovo, Dennunzio and Margara ask the question after establishing the forward implication for simple seeds in Proposition 2.14. The pinned TrureTuring theorem CastronuovoSeeds.question_5_9 gives an affirmative answer with a four-input rule and a five-site ring at k = 2. Its line obstruction excludes XOR at every site and time.",
+        "revision": "328230001b8fd42f5af836108b0b6ea80511a575",
+        "sha256": "263972c4bb63c682cd383f9a60468c9f85d3383b1f05746646a68b9805275612"
+      },
+      "state": "preparing",
+      "target_digest": "40b0fd7bf52a4f07d701f6d0628dd915bfeb90274e56cfa883346207afb70e0e"
+    }
+  }
 }
